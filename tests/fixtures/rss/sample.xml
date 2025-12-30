@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Sample Feed</title>
+    <item>
+      <title>Acme raises $25M Series A led by Sequoia</title>
+      <link>https://example.com/news/acme?utm_source=rss</link>
+      <pubDate>Tue, 10 Dec 2024 12:00:00 GMT</pubDate>
+      <description>Acme raised $25M in a Series A led by Sequoia.</description>
+    </item>
+  </channel>
+</rss>

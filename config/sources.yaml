@@ -1,0 +1,139 @@
+sources:
+  - name: "VC News Daily"
+    type: "rss"
+    urls:
+      - "https://vcnewsdaily.com/feed/"
+    enabled: true
+    rate_limit_per_domain_sec: 1.0
+    allow_domains: ["vcnewsdaily.com"]
+    allow_regex: ["/"]
+    deny_regex: ["/tag/"]  # Relaxed: removed /category/
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  - name: "TechCrunch Startups"
+    type: "rss"
+    urls:
+      - "https://techcrunch.com/tag/startups/feed/"
+    enabled: true
+    allow_domains: ["techcrunch.com"]
+    allow_regex: ["^/\\d{4}/\\d{2}/\\d{2}/"]
+    deny_regex: ["^/about", "^/privacy", "^/terms"]  # Relaxed: removed /tag/
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  # NEW: VentureBeat Funding News
+  - name: "VentureBeat Funding"
+    type: "rss"
+    urls:
+      - "https://venturebeat.com/category/deals/feed/"
+    enabled: true
+    allow_domains: ["venturebeat.com"]
+    allow_regex: ["^/\\d{4}/\\d{2}/\\d{2}/", "^/news/"]
+    deny_regex: ["^/about", "^/privacy", "^/terms", "/events/"]
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  # NEW: EU-Startups
+  - name: "EU-Startups"
+    type: "rss"
+    urls:
+      - "https://www.eu-startups.com/feed/"
+    enabled: true
+    allow_domains: ["www.eu-startups.com", "eu-startups.com"]
+    allow_regex: ["/"]
+    deny_regex: ["/about", "/privacy", "/advertise"]
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  # NEW: Tech.eu (European startups)
+  - name: "Tech.eu"
+    type: "rss"
+    urls:
+      - "https://tech.eu/feed/"
+    enabled: true
+    allow_domains: ["tech.eu"]
+    allow_regex: ["/"]
+    deny_regex: ["/about", "/privacy", "/events"]
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  # NEW: Silicon Canals
+  - name: "Silicon Canals"
+    type: "rss"
+    urls:
+      - "https://siliconcanals.com/feed/"
+    enabled: true
+    allow_domains: ["siliconcanals.com"]
+    allow_regex: ["/"]
+    deny_regex: ["/about", "/privacy", "/events", "/jobs"]
+    max_items_per_run: 50
+    min_text_chars: 1200
+
+  - name: "TechFundingNews"
+    type: "html"
+    urls:
+      - "https://techfundingnews.com/category/saas/"
+      - "https://techfundingnews.com/category/funding/"
+      - "https://techfundingnews.com/"
+    enabled: true
+    allow_domains: ["techfundingnews.com"]
+    allow_regex: ["^/[^/]+/?$"]  # Relaxed: allow article URLs
+    deny_regex: ["/tag/", "/author/", "/about", "/privacy", "/terms", "/sitemap", "/newsletter", "/disclaimer", "/jobs"]
+    max_links_per_run: 100  # Increased
+    min_text_chars: 1200
+
+  - name: "a16z News"
+    type: "html"
+    urls:
+      - "https://a16z.com/news/"
+    enabled: true
+    allow_domains: ["a16z.com"]
+    allow_regex: ["^/\\d{4}/\\d{2}/\\d{2}/", "^/news/"]  # Relaxed
+    deny_regex: ["/about", "/privacy", "/portfolio/", "/team", "/connect", "/search", "/terms", "/conduct"]
+    max_links_per_run: 50
+    min_text_chars: 1200
+
+  - name: "Bessemer News"
+    type: "html"
+    urls:
+      - "https://www.bvp.com/news"
+    enabled: true
+    allow_domains: ["www.bvp.com", "bvp.com"]
+    allow_regex: ["^/news/"]
+    deny_regex: ["/about", "/privacy", "/press", "/events"]  # Relaxed: removed /tag/, /category/
+    max_links_per_run: 100  # Increased
+    min_text_chars: 1200
+
+  - name: "Sequoia Stories"
+    type: "html"
+    urls:
+      - "https://www.sequoiacap.com/our-stories/"
+    enabled: true
+    allow_domains: ["www.sequoiacap.com", "sequoiacap.com"]
+    allow_regex: ["^/article/", "^/our-stories/"]
+    deny_regex: ["/about", "/privacy", "/search"]  # Relaxed: removed /tag/, /category/, /news$
+    max_links_per_run: 50
+    min_text_chars: 1200
+
+  - name: "Business Insider Startups"
+    type: "html"
+    urls:
+      - "https://www.businessinsider.com/startups"
+    enabled: true
+    allow_domains: ["www.businessinsider.com", "businessinsider.com"]
+    allow_regex: ["^/\\d{4}-", "^/startups/"]
+    deny_regex: ["/guides", "/about", "/privacy", "/terms", "/newsletter", "/reviews/", "/show/", "/sitemap"]  # Relaxed: removed /category/
+    max_links_per_run: 50
+    min_text_chars: 1200
+
+  - name: "Y Combinator Directory"
+    type: "html"
+    urls:
+      - "https://www.ycombinator.com/companies"
+    enabled: false
+    allow_domains: ["www.ycombinator.com", "ycombinator.com"]
+    allow_regex: ["^/companies"]
+    deny_regex: ["/about", "/privacy"]
+    max_links_per_run: 20
+    min_text_chars: 1200
